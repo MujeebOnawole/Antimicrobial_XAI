@@ -146,7 +146,9 @@ pip install -r requirements.txt
 
 Due to their large size, pre-trained model checkpoints are not included in this repository. They can be downloaded from Zenodo:
 
-[Zenodo Link to Pre-trained Models] (Please replace with the actual link)
+https://zenodo.org/records/18445864
+
+XAI Fragment analysis dervied from the three mdoels are here https://github.com/MujeebOnawole/Antimicrobial_XAI_Fragment_Analysis 
 
 ```
 
@@ -389,6 +391,7 @@ We welcome contributions! Please follow these steps:
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
 
 
 

@@ -148,7 +148,9 @@ Due to their large size, pre-trained model checkpoints are not included in this 
 
 https://zenodo.org/records/18445864
 
-XAI Fragment analysis dervied from the three mdoels are here https://github.com/MujeebOnawole/Antimicrobial_XAI_Fragment_Analysis 
+XAI fragment analysis derived from the three models is in https://github.com/MujeebOnawole/Antimicrobial_XAI_Fragment_Analysis.
+
+Test-set and external (ECBD) performance values recomputed from the released checkpoints are in the `reproducibility/` folder of that repository. Where a value differs slightly from the printed paper, that repository is the reference version.
 
 ```
 

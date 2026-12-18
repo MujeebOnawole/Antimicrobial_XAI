@@ -94,16 +94,14 @@ class RGCNLayer(nn.Module):
             )
         
         # Apply RGCN convolution
-        # INTENTIONAL DESIGN: 3-edge Relational GCN
-        # Edge types: SINGLE=1, DOUBLE=2, TRIPLE=3, AROMATIC=-1 (undefined)
-        # For BACKWARD COMPATIBILITY with legacy checkpoints:
-        # Aromatic bonds (type -1) are remapped to SINGLE (type 1).
-        # This preserves the original behavior where GetBondTypeAsDouble()
-        # returned 1.5 for aromatic, which was truncated to 1 by .long().
-        # Aromaticity is also captured via node features (atom.GetIsAromatic()).
+        # Bond relations: SINGLE=1, DOUBLE=2, TRIPLE=3. build_data.py marks aromatic
+        # bonds -1; they are mapped to relation 1 here, so no edges are dropped.
+        # This matches the earlier code, where RDKit's 1.5 was truncated to 1 by .long(),
+        # and therefore the released checkpoints. Aromaticity is also a node feature
+        # (atom.GetIsAromatic()).
         if hasattr(g, 'edge_type'):
             edge_type = g.edge_type.long()
-            # Remap undefined types (-1) to SINGLE (1) for backward compatibility
+            # Aromatic (-1) -> relation 1 (single)
             edge_type = torch.where(edge_type < 0, torch.ones_like(edge_type), edge_type)
             new_feats = self.graph_conv_layer(g.x, g.edge_index, edge_type)
         else:

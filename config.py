@@ -54,9 +54,9 @@ class Configuration:
         self.compound_id_name = 'COMPOUND_ID'
         self.dataset_origin = None
         # EDGE TYPE CONFIGURATION
-        # The model uses a 3-edge RGCN design: SINGLE=1, DOUBLE=2, TRIPLE=3
-        # Aromatic bonds are assigned type -1 and remapped to SINGLE at runtime.
-        # Aromaticity is learned from node features (atom.GetIsAromatic()).
+        # Relations: SINGLE=1, DOUBLE=2, TRIPLE=3. Aromatic bonds are marked -1 and
+        # mapped to relation 1 (single) in model.py. Aromaticity is also a node feature
+        # (atom.GetIsAromatic()).
         #
         # num_edge_types=4 is the clean setting for NEW training.
         # Legacy checkpoints (trained with 65) are auto-detected by the helper

@@ -525,11 +525,10 @@ def construct_mol_graph_from_smiles(smiles, smask):
         logger.debug(f"Original atom feature dimension: {original_dim}")
         
         # Collect bond information
-        # INTENTIONAL DESIGN: 3-edge Relational GCN
-        # Edge types: SINGLE=1, DOUBLE=2, TRIPLE=3
-        # Aromatic bonds exist in graph but have UNDEFINED type (-1)
-        # which gets filtered out during message passing in the model.
-        # Aromaticity is instead captured via node features (atom.GetIsAromatic()).
+        # Relation indices: SINGLE=1, DOUBLE=2, TRIPLE=3.
+        # Aromatic bonds are marked -1 here; model.py maps -1 to relation 1 (single),
+        # which equals the earlier behaviour where RDKit's 1.5 was truncated to 1.
+        # Aromaticity is also a node feature (atom.GetIsAromatic()).
         for bond in mol.GetBonds():
             u, v = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
             edge_index.extend([[u, v], [v, u]])
@@ -538,7 +537,7 @@ def construct_mol_graph_from_smiles(smiles, smask):
 
             # Explicit edge type assignment for clean, reproducible behavior
             if bond.GetIsAromatic():
-                bond_type = -1  # UNDEFINED - excluded from typed message passing
+                bond_type = -1  # aromatic: model.py maps -1 to relation 1 (single)
             elif bond.GetBondType() == Chem.rdchem.BondType.SINGLE:
                 bond_type = 1
             elif bond.GetBondType() == Chem.rdchem.BondType.DOUBLE:

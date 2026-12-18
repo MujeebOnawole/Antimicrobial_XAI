@@ -392,6 +392,6 @@ We welcome contributions! Please follow these steps:
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
+## Bond encoding
 
-
-
+The RGCN uses relations for single (1), double (2) and triple (3) bonds. Aromatic bonds stay in the graph and are mapped to the single-bond relation; aromaticity is also given to the model as an atom feature (`atom.GetIsAromatic()`). This is the encoding the released checkpoints were trained with. It follows from the earlier code, where RDKit's bond order for aromatic bonds (1.5) was cast to the integer 1. `build_data.py` marks aromatic bonds as `-1` and `model.py` maps `-1` to relation 1. Weights trained with one bond encoding should be run with the same encoding. This repository does not compare encodings.

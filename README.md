@@ -168,13 +168,13 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
-```
 
 # For CPU-only installation
 pip install -r requirements.txt
 
 # For GPU support (recommended)
 pip install -r requirements.txt torch-geometric -f https://data.pyg.org/whl/torch-1.9.0+cu111.html
+```
 
 ### Dependencies
 Core requirements:

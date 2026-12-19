@@ -141,6 +141,7 @@ venv\Scripts\activate
 
 # Install required packages
 pip install -r requirements.txt
+```
 
 ### Pre-trained Models
 
@@ -151,8 +152,6 @@ https://zenodo.org/records/18445864
 XAI fragment analysis derived from the three models is in https://github.com/MujeebOnawole/Antimicrobial_XAI_Fragment_Analysis.
 
 Test-set and external (ECBD) performance values recomputed from the released checkpoints are in the `reproducibility/` folder of that repository. Where a value differs slightly from the printed paper, that repository is the reference version.
-
-```
 
 
 

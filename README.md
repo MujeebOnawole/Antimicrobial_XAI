@@ -126,10 +126,10 @@ First, you will need to clone the repository and set up your environment. This p
 
 ```bash
 # Clone the repository
-git clone https://github.com/catenate15/XAI_Bioactivity_prediction.git
+git clone https://github.com/MujeebOnawole/Antimicrobial_XAI.git
 
 # Navigate to project directory
-cd XAI_Bioactivity_prediction
+cd Antimicrobial_XAI
 
 # Create and activate virtual environment
 python -m venv venv
